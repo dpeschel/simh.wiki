@@ -1,0 +1,135 @@
+## General
+
+MACRO IIA is a two-pass assembler for the TX-0 allowing you to define your own symbols and macros. On each pass, it reads one or more source tapes. It punches out one binary tape in read-in mode or checksum mode.
+
+Besides the source tape, you can load a tape of symbols and macros in binary format. (Not tested yet.)
+
+With a separate program, you can punch your symbols and macros out in binary format. (Not tested yet.)
+
+With a separate program, you can print your symbol names and values in alphabetical or numerical order. (Not tested yet.)
+
+## Tape formats
+
+The TX-0 uses paper tape with 7 bits per line. The tape reader hardware only reads lines with the 7th bit set, then passes the other 6 bits to the computer. Programs can read 1 line at a time (typically used for text) or 3 lines at a time (typically used for full 18-bit words).
+
+The tape punch can punch readable lines (with the 7th bit set) or lines the reader will ignore (with the 7th bit clear).
+
+MACRO source code tapes contain a series of [Flexowriter characters](http://bitsavers.org/pdf/mit/tx-0/memos/M-5001-03_flexowrCode_Nov58.pdf). The first line of each tape is a title for the tape. The assembly source follows. The tape must end with a `start` pseudo-instruction, then a carriage return, then a stop code.
+
+As MACRO punches them, readin mode tapes contain a human-readable copy of the title which the computer ignores, then a series of instructions:
+1. Store a given word at a given address.
+2. Jump to a given address.
+3. Halt and continue at a given address.
+The TX-0 hardware can read this format, but it's inefficient and vulnerable to read errors.
+
+As MACRO punches them, checksum mode tapes contain a human-readable copy of the title which the computer ignores, then a small loader program in readin format. This program starts automatically and reads a series of instructions:
+1. Store a block of words starting at a given address. Keep a checksum. Halt if the checksum doesn't match the one on tape.
+2. Jump to a given address.
+3. Halt at continue at a given address.
+MACRO can leave out the loader program if desired.
+
+## Controlling MACRO
+
+To assemble a program, you start MACRO and attach the tape punch to a file. Then you run pass 1 on all of your source tapes. Then you run pass 2 on all your source tapes. Finally you punch the "jump block" on your output tape, which will start your program when you load it.
+
+MACRO does not use keyboard input. It types messages, and halts when you need to do something. You have two basic actions after a halt:
+1. Continue, by typing the command `continue`.
+2. Start over, by typing the commands `deposit pc 20` and `continue`.
+To control MACRO at a finer level, you can optionally change the test accumulator (TAC) by typing the command `deposit tac NNNNNN` where NNNNNN is an octal number. (Not tested yet.)
+
+## Detailed procedure
+
+All PC values are in octal, as SIMH prints them (so they are one greater than the address that halted).
+
+Load MACRO:
+```
+set cpu 8k,tx0ext,readin
+attach petr [bin_macroIIA_5-29-61.bin](http://bitsavers.org/bits/MIT/tx-0/macroIIA/bin_macroIIA_5-29-61.bin)
+continue
+```
+PC: 1527
+Attach your source code and output file:
+```
+attach petr sourcecode1.bin
+attach ptp output.bin
+```
+
+(At this point one would read in binary symbol or macro tapes. Not tested yet.)
+
+Start over:
+Continue:
+
+If errors:
+PC:
+Start over:
+Continue:
+See the "Error format" and "Error types" sections.
+
+If no errors during pass 1:
+PC: 1477
+
+To run pass 1 on another source tape:
+```
+attach petr sourcecode2.bin
+deposit pc 20
+continue
+```
+
+To run pass 2 on the first source tape:
+```
+attach petr sourcecode1.bin
+continue
+```
+
+If you're only assembling one source tape, you can rewind it and run pass 2:
+```
+deposit petr pos 0
+continue
+```
+
+If errors:
+See above.
+
+If no errors during pass 2:
+PC: 1445
+
+To run pass 2 on another source tape:
+```
+attach petr sourcecode2.bin
+deposit pc 20
+continue
+```
+
+To punch the jump block on the output tape:
+```
+continue
+```
+
+After punching the jump block:
+PC: 1472
+Start over:
+Continue:
+
+## Error format
+
+MACRO error messages contain four or five columns:
+1. Three letters giving the type of error.
+2. The octal address within your program.
+3. The symbol+offset address within your program.
+4. The last pseudo-instruction read from your source code.
+5. If a symbol caused the error, the symbol.
+
+## Error messages
+
+TO DO
+
+## Documentation
+
+Bitsavers.org does not have the main MACRO II documentation (M-5001-5 and M-5001-13), but these documents cover MACRO II for the TX-0, MACRO III for the TX-0, and MACRO III for the PDP-1:
+
+  - [Introduction to MACRO II](http://bitsavers.org/pdf/mit/tx-0/memos/M-5001-14_MACRO_II_Nov59.pdf)
+  - [MACRO IIA source code and binary tape](http://bitsavers.org/bits/MIT/tx-0/macroIIA/)
+  - The standard TX-0 macros from [1960](http://bitsavers.org/pdf/mit/tx-0/memos/M-5001-19_macros_Apr60.pdf) and [1961](http://bitsavers.org/pdf/mit/tx-0/memos/M-5001-19-1_macros_Aug61.pdf)
+  - [Preliminary Operating Instructions for MACRO III](http://bitsavers.org/pdf/mit/tx-0/memos/M-5001-35_MACROIII_Jul61.pdf)
+  - [MACRO Assembly Program for PDP-1](http://bitsavers.org/pdf/dec/pdp1/PDP-1_Macro.pdf)
+  - [MACRO Assembly Program Internal Operations Manual](http://bitsavers.org/pdf/dec/pdp1/F36P_PDP1_Macro_Internals.pdf)
