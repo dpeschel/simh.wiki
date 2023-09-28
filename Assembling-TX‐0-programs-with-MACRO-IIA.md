@@ -41,39 +41,41 @@ To control MACRO at a finer level, you can optionally change the test accumulato
 
 All PC values are in octal, as SIMH prints them (so they are one greater than the address that halted).
 
-Load MACRO:
+### Load MACRO
+
+Use these SIMH commands to load MACRO. It starts, then stops ready for pass 1.
 ```
 set cpu 8k,tx0ext,readin
 attach petr [bin_macroIIA_5-29-61.bin](http://bitsavers.org/bits/MIT/tx-0/macroIIA/bin_macroIIA_5-29-61.bin)
 continue
 ```
-PC: 1527
-Attach your source code and output file:
+
+### Ready for pass 1 (PC=1527)
+
+Attach your first source code tape and output file and start pass 1.
 ```
 attach petr sourcecode1.bin
 attach ptp output.bin
+continue
 ```
 
 (At this point one would read in binary symbol or macro tapes. Not tested yet.)
 
-Start over:
-Continue:
+(Start over not tested yet.)
 
-If errors:
-PC:
-Start over:
-Continue:
-See the "Error format" and "Error types" sections.
+### Errors during pass 1 (PC=????)
 
-If no errors during pass 1:
-PC: 1477
+See the "Error format" and "Error types" sections for details.
 
-To run pass 1 on another source tape:
+### After pass 1 (PC=1477)
+
+To run pass 1 on the next source tape:
 ```
 attach petr sourcecode2.bin
 deposit pc 20
 continue
 ```
+Repeat this step for all source tapes after the first one.
 
 To run pass 2 on the first source tape:
 ```
@@ -87,28 +89,47 @@ deposit petr pos 0
 continue
 ```
 
-If errors:
-See above.
+### Errors during pass 2 (PC=????)
 
-If no errors during pass 2:
-PC: 1445
+See the "Error format" and "Error types" sections for details.
 
-To run pass 2 on another source tape:
+### After pass 2 (PC=1445)
+
+To run pass 2 on the next source tape:
 ```
 attach petr sourcecode2.bin
 deposit pc 20
 continue
 ```
+Repeat this step for all source tapes after the first one.
 
 To punch the jump block on the output tape:
 ```
 continue
 ```
 
-After punching the jump block:
-PC: 1472
-Start over:
-Continue:
+### After punching the jump block (PC=1472)
+
+To finish:
+```
+detach pdp
+quit
+```
+
+To erase all symbol and macro definitions and start pass 1 on new sources:
+```
+attach petr moresourcecode1.bin
+attach ptp moreoutput.bin
+continue
+```
+
+To start pass 1 on new sources without erasing symbols and macro definitions:
+```
+attach petr moresourcecode1.bin
+attach ptp moreoutput.bin
+deposit pc 20
+continue
+```
 
 ## Error format
 
