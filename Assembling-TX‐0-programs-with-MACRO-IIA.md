@@ -66,7 +66,7 @@ continue
 
 (Start over not tested yet.)
 
-### Errors during pass 1 (PC=????)
+### Errors during pass 1 (PC=4054)
 
 See the "Error format" and "Error types" sections for details.
 
@@ -92,7 +92,7 @@ deposit petr pos 0
 continue
 ```
 
-### Errors during pass 2 (PC=????)
+### Errors during pass 2 (PC=4054)
 
 See the "Error format" and "Error types" sections for details.
 
