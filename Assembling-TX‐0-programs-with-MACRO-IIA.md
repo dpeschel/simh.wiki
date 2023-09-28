@@ -16,17 +16,19 @@ The tape punch can punch readable lines (with the 7th bit set) or lines the read
 
 MACRO source code tapes contain a series of [Flexowriter characters](http://bitsavers.org/pdf/mit/tx-0/memos/M-5001-03_flexowrCode_Nov58.pdf). The first line of each tape is a title for the tape. The assembly source follows. The tape must end with a `start` pseudo-instruction, then a carriage return, then a stop code.
 
-As MACRO punches them, readin mode tapes contain a human-readable copy of the title which the computer ignores, then a series of instructions:
+Readin mode tapes contain an optional human-readable copy of the title which the computer ignores, then a series of instructions:
 1. Store a given word at a given address.
 2. Jump to a given address.
 3. Halt and continue at a given address.
-The TX-0 hardware can read this format, but it's inefficient and vulnerable to read errors.
 
-As MACRO punches them, checksum mode tapes contain a human-readable copy of the title which the computer ignores, then a small loader program in readin format. This program starts automatically and reads a series of instructions:
+The TX-0 hardware can read this format directly, but it's inefficient and vulnerable to read errors.
+
+Checksum mode tapes contain an optional human-readable copy of the title which the computer ignores, then a small loader program in readin format. This program starts automatically and reads a series of instructions:
 1. Store a block of words starting at a given address. Keep a checksum. Halt if the checksum doesn't match the one on tape.
 2. Jump to a given address.
 3. Halt at continue at a given address.
-MACRO can leave out the loader program if desired.
+
+This format uses less tape and detects read errors. MACRO can leave out the loader program if desired.
 
 ## Controlling MACRO
 
@@ -112,7 +114,7 @@ continue
 
 To finish:
 ```
-detach pdp
+detach ptp
 quit
 ```
 
