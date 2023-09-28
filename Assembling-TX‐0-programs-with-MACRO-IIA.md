@@ -147,6 +147,72 @@ MACRO error messages contain four or five columns:
 
 TO DO
 
+## Predefined symbols
+
+Name | Value
+:--- | :----
+sto | 0
+slr | 100000
+add | 200000
+llr | 300000
+trn | 400000
+tra | 500000
+opr | 600000
+cry | 600012
+lpd | 600022
+cyl | 600031
+lad | 600032
+com | 600040
+amz | 600051
+lcd | 600072
+pen | 600100
+orl | 600105
+ora | 600125
+lro | 600200
+alr | 600201
+ala | 600221
+alc | 600261
+anl | 600305
+ana | 600325
+shr | 600400
+cyr | 600600
+bsr | 604000
+rds | 604004
+rew | 604010
+wrs | 604014
+cpf | 607000
+spf | 607001
+cpy | 620000
+dis | 622000
+dsa | 622021
+dsc | 622061
+prt | 624000
+pna | 624021
+pnc | 624061
+pnt | 624600
+p6a | 626021
+p6h | 626600
+p7a | 627021
+p7h | 627600
+hlt | 630000
+clr | 640000
+cll | 700000
+cla | 740000
+tac | 740004
+lal | 740012
+lac | 740022
+tbr | 740023
+clc | 740040
+lcc | 740062
+laz | 740072
+cal | 740200
+rpf | 746020
+ios | 760000
+r1c | 761000
+r1r | 761600
+r3c | 763000
+p6s | 766000
+
 ## Documentation
 
 Bitsavers.org does not have the main MACRO II documentation (M-5001-5 and M-5001-13), but these documents cover MACRO II for the TX-0, MACRO III for the TX-0, and MACRO III for the PDP-1:
