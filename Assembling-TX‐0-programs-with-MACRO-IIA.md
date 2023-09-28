@@ -37,6 +37,7 @@ To assemble a program, you start MACRO and attach the tape punch to a file. Then
 MACRO does not use keyboard input. It types messages, and halts when you need to do something. You have two basic actions after a halt:
 1. Continue, by typing the command `continue`.
 2. Start over, by typing the commands `deposit pc 20` and `continue`.
+
 To control MACRO at a finer level, you can optionally change the test accumulator (TAC) by typing the command `deposit tac NNNNNN` where NNNNNN is an octal number. (Not tested yet.)
 
 ## Detailed procedure
